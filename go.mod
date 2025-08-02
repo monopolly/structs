@@ -1,6 +1,6 @@
-module structs
+module github.com/monopolly/structs
 
-go 1.22.2
+go 1.24.0
 
 require github.com/monopolly/file v0.0.0-20230727065807-012e836cbd0b
 
