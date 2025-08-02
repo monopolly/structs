@@ -1,0 +1,191 @@
+{
+    "Package": "models",
+    "Name": "news",
+    "Options": {
+        "!omit": true,
+        "demo": true,
+        "enum": "Category",
+        "go": "News",
+        "noprefix": true,
+        "sql": "news",
+        "swift": true,
+        "ts": "news"
+    },
+    "Imports": ["time"],
+    "Fields": [{
+        "Name": "id",
+        "Type": "int",
+        "Comment": "sql{inc name=\"newid\"} go{title=\"Account ID\" name=\"AccountID\" must}  #readonly",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "created",
+        "Type": "int64",
+        "Comment": "#readonly js{time} sql{unix name=\"createdNew\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "count",
+        "Type": "int64",
+        "Comment": "js{name=\"money\"} title{NewTitleCount}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "active",
+        "Type": "bool",
+        "Comment": "go{must} js{bool} swift{must} sql{default}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "kyc",
+        "Type": "bool",
+        "Comment": "go{up} sql{type=\"newtype\"} desc{KYC use for account validation}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "bid",
+        "Type": "uint64",
+        "Comment": "sql{skip} swift{skip} js{skip}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "oid",
+        "Type": "int",
+        "Comment": "sql{unique=\"1\" idx=\"i1\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "types",
+        "Type": "int",
+        "Comment": "sql{index idx=\"i1\" idx=\"i2\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "verify",
+        "Type": "bool",
+        "Comment": "js{name=\"verified\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "title",
+        "Type": "string",
+        "Comment": "sql{search=\"search\"} go{must}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "html",
+        "Type": "[]byte",
+        "Comment": "sql{unique=\"1\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": true
+    }, {
+        "Name": "tags",
+        "Type": "[]string",
+        "Comment": "sql{unique=\"2\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": true
+    }, {
+        "Name": "channels",
+        "Type": "[]int",
+        "Comment": "sql{unique=\"1\", unique=\"2\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": true
+    }, {
+        "Name": "channels64",
+        "Type": "[]int64",
+        "Comment": "go{must}",
+        "Tag": "",
+        "Map": false,
+        "Array": true
+    }, {
+        "Name": "floats",
+        "Type": "float64",
+        "Comment": "go{must} sql{primarykey}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "keys",
+        "Type": "map[string]string",
+        "Comment": "go{must} sql{primarykey}",
+        "Tag": "",
+        "Map": true,
+        "Array": false
+    }, {
+        "Name": "features",
+        "Type": "map[string]bool",
+        "Comment": "go{must} sql{primarykey}",
+        "Tag": "",
+        "Map": true,
+        "Array": false
+    }, {
+        "Name": "likes",
+        "Type": "map[string]int",
+        "Comment": "go{must}",
+        "Tag": "",
+        "Map": true,
+        "Array": false
+    }, {
+        "Name": "providers",
+        "Type": "map[int]string",
+        "Comment": "go{must}",
+        "Tag": "",
+        "Map": true,
+        "Array": false
+    }, {
+        "Name": "stats",
+        "Type": "map[int]int",
+        "Comment": "go{must}",
+        "Tag": "",
+        "Map": true,
+        "Array": false
+    }, {
+        "Name": "price",
+        "Type": "map[string]float64",
+        "Comment": "go{must}",
+        "Tag": "",
+        "Map": true,
+        "Array": false
+    }, {
+        "Name": "meta",
+        "Type": "map[string]any",
+        "Comment": "sql{index}",
+        "Tag": "",
+        "Map": true,
+        "Array": false
+    }, {
+        "Name": "timeout",
+        "Type": "time.Duration",
+        "Comment": "go{must}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "value",
+        "Type": "any",
+        "Comment": "go{type=\"[]string\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": false
+    }, {
+        "Name": "raw",
+        "Type": "[]byte",
+        "Comment": "go{raw} sql{name=\"xxx\"}",
+        "Tag": "",
+        "Map": false,
+        "Array": true
+    }]
+}
